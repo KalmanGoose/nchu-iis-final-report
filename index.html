@@ -1036,6 +1036,282 @@
             border-color: var(--accent-volt);
             transform: translateY(-2px);
         }
+
+        /* ===========================================
+           MOBILE COMPANION UI (PORTRAIT PHONE ONLY, OUTSIDE 1920x1080 STAGE)
+           =========================================== */
+        .mobile-topbar,
+        .mobile-companion,
+        .mobile-bottombar,
+        .rotated-exit-bar {
+            display: none;
+        }
+
+        body.is-mobile-portrait .deck-controls {
+            display: none !important;
+        }
+
+        body.is-mobile-portrait:not(.is-rotated) .mobile-topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 54px;
+            padding: 0 14px;
+            background: rgba(8, 16, 28, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 2000;
+        }
+
+        .mobile-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-volt);
+        }
+
+        .mobile-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .m-pill-btn {
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .m-pill-btn.volt {
+            background: rgba(200, 245, 38, 0.16);
+            border-color: rgba(200, 245, 38, 0.45);
+            color: var(--accent-volt);
+        }
+
+        body.is-mobile-portrait:not(.is-rotated) .deck-stage {
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            outline: 1px solid rgba(45, 212, 191, 0.28);
+        }
+
+        body.is-mobile-portrait:not(.is-rotated) .mobile-companion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 72px;
+            padding: 14px 16px 18px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            background: linear-gradient(180deg, rgba(8, 16, 28, 0.96) 0%, #07101c 100%);
+            border-top: 1px solid var(--border-subtle);
+            z-index: 1500;
+        }
+
+        .mc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .mc-kicker {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-teal);
+            background: rgba(45, 212, 191, 0.12);
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .mc-title {
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .mc-lead {
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+        }
+
+        .mc-card {
+            background: rgba(17, 32, 51, 0.85);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+
+        .mc-card-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-volt);
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+
+        .mc-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .mc-bullets li {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .mc-bullets li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-volt);
+        }
+
+        .mc-bullets li strong {
+            color: var(--text-primary);
+        }
+
+        .mc-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .mc-action-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 13px;
+            border-radius: 12px;
+            background: rgba(45, 212, 191, 0.14);
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            color: var(--accent-teal);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .mc-action-chip.primary {
+            background: var(--accent-volt);
+            border-color: var(--accent-volt);
+            color: #07131e;
+        }
+
+        body.is-mobile-portrait:not(.is-rotated) .mobile-bottombar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 72px;
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+            background: rgba(6, 13, 22, 0.98);
+            border-top: 1px solid rgba(148, 194, 232, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+        }
+
+        .m-nav-btn {
+            flex: 1;
+            height: 46px;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .m-nav-btn.next {
+            background: var(--accent-volt);
+            border-color: var(--accent-volt);
+            color: #07131e;
+        }
+
+        .m-nav-btn:disabled {
+            opacity: 0.35;
+        }
+
+        .m-page-badge {
+            min-width: 62px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        /* Rotated Widescreen Fullscreen Mode for Portrait Phone */
+        body.is-rotated .rotated-exit-bar {
+            display: flex;
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 3000;
+            gap: 8px;
+            background: rgba(6, 13, 22, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(45, 212, 191, 0.45);
+        }
+
+        body.is-rotated .edit-hotzone,
+        body.is-rotated .edit-toggle {
+            display: none !important;
+        }
+
+        /* Landscape mobile phone (short height) */
+        @media (max-height: 540px) and (orientation: landscape) {
+            .deck-controls {
+                bottom: 8px;
+                padding: 6px 12px;
+                gap: 8px;
+            }
+            .ctrl-btn {
+                padding: 4px 10px;
+                font-size: 12px;
+            }
+            .progress-track {
+                width: 72px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1756,6 +2032,48 @@
         </main>
     </div>
 
+    <!-- Mobile Portrait Companion Chrome (Hidden on Desktop, Outside 1920x1080 Stage) -->
+    <header class="mobile-topbar" id="mobileTopbar">
+        <div class="mobile-brand">
+            <span>🏓 創新資訊服務</span>
+            <span style="color:var(--text-muted);" id="mobileTopSlideTag">1/11</span>
+        </div>
+        <div class="mobile-top-actions">
+            <button class="m-pill-btn" id="mOverviewBtn">📑 目錄</button>
+            <button class="m-pill-btn volt" id="mRotateBtn">🔄 橫向滿版</button>
+        </div>
+    </header>
+
+    <section class="mobile-companion" id="mobileCompanion" aria-label="手機版導讀與操作面板">
+        <div class="mc-header">
+            <span class="mc-kicker" id="mcKicker">SLIDE 01</span>
+            <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">點上方畫面或下方圖片可放大</span>
+        </div>
+        <div class="mc-title" id="mcTitle">載入中…</div>
+        <div class="mc-lead" id="mcLead"></div>
+        <div class="mc-card" id="mcBulletsCard">
+            <div class="mc-card-label">本頁重點摘要</div>
+            <ul class="mc-bullets" id="mcBullets"></ul>
+        </div>
+        <div class="mc-actions-row" id="mcActions"></div>
+        <div class="mc-card">
+            <div class="mc-card-label">🎙️ 上台講稿提示</div>
+            <div id="mcNote" style="font-size:13.5px; line-height:1.55; color:var(--text-secondary);"></div>
+        </div>
+    </section>
+
+    <footer class="mobile-bottombar" id="mobileBottombar">
+        <button class="m-nav-btn prev" id="mPrevBtn">← 上一頁</button>
+        <div class="m-page-badge" id="mPageBadge">1 / 11</div>
+        <button class="m-nav-btn next" id="mNextBtn">下一頁 →</button>
+    </footer>
+
+    <div class="rotated-exit-bar" id="rotatedExitBar">
+        <button class="m-pill-btn" id="rPrevBtn">↑ 上頁</button>
+        <button class="m-pill-btn" id="rNextBtn">↓ 下頁</button>
+        <button class="m-pill-btn volt" id="rExitBtn">✕ 返回直向</button>
+    </div>
+
     <!-- Presentation Navigation Chrome (Outside 1920x1080 Stage) -->
     <nav class="deck-controls" aria-label="簡報控制列">
         <button class="ctrl-btn" id="prevBtn" title="上一頁 (←)">← 上一頁</button>
@@ -1804,6 +2122,8 @@
                 this.notesText = document.getElementById('notesText');
                 this.overviewModal = document.getElementById('overviewModal');
                 this.overviewGrid = document.getElementById('overviewGrid');
+                this.mobileCompanion = document.getElementById('mobileCompanion');
+                this.isRotated = false;
                 this.wheelLocked = false;
 
                 this.setupStageScale();
@@ -1816,15 +2136,59 @@
                 this.showSlide(0);
             }
 
+            isMobilePortrait() {
+                return window.innerWidth <= 900 && window.innerHeight > window.innerWidth;
+            }
+
             setupStageScale() {
                 const scale = () => {
-                    const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-                    const x = (window.innerWidth - 1920 * factor) / 2;
-                    const y = (window.innerHeight - 1080 * factor) / 2;
+                    const vw = window.innerWidth;
+                    const vh = window.innerHeight;
+                    const mobilePortrait = this.isMobilePortrait();
+                    document.body.classList.toggle('is-mobile-portrait', mobilePortrait);
+
+                    if (!mobilePortrait && this.isRotated) {
+                        this.isRotated = false;
+                        document.body.classList.remove('is-rotated');
+                    }
+
+                    if (mobilePortrait && this.isRotated) {
+                        const factor = Math.min(vh / 1920, vw / 1080);
+                        const x = (vw + 1080 * factor) / 2;
+                        const y = (vh - 1920 * factor) / 2;
+                        this.stage.style.transform = `translate(${x}px, ${y}px) rotate(90deg) scale(${factor})`;
+                        return;
+                    }
+
+                    if (mobilePortrait) {
+                        const padX = 12;
+                        const topOffset = 62;
+                        const factor = Math.min((vw - padX * 2) / 1920, (vh * 0.36) / 1080);
+                        const stageW = 1920 * factor;
+                        const stageH = 1080 * factor;
+                        const x = (vw - stageW) / 2;
+                        const y = topOffset;
+                        this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                        if (this.mobileCompanion) {
+                            this.mobileCompanion.style.top = `${Math.round(topOffset + stageH + 12)}px`;
+                        }
+                        return;
+                    }
+
+                    const factor = Math.min(vw / 1920, vh / 1080);
+                    const x = (vw - 1920 * factor) / 2;
+                    const y = (vh - 1080 * factor) / 2;
                     this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
                 };
+                this._applyScale = scale;
                 scale();
                 window.addEventListener('resize', scale);
+            }
+
+            toggleRotatedMode(forceState) {
+                this.isRotated = typeof forceState === 'boolean' ? forceState : !this.isRotated;
+                document.body.classList.toggle('is-rotated', this.isRotated);
+                if (this._applyScale) this._applyScale();
             }
 
             setupControls() {
@@ -1834,6 +2198,22 @@
                 document.getElementById('overviewBtn').addEventListener('click', () => this.toggleOverview());
                 document.getElementById('overviewClose').addEventListener('click', () => this.toggleOverview(false));
                 document.getElementById('fsBtn').addEventListener('click', () => this.toggleFullscreen());
+
+                // Mobile companion controls
+                document.getElementById('mPrevBtn').addEventListener('click', () => this.prev());
+                document.getElementById('mNextBtn').addEventListener('click', () => this.next());
+                document.getElementById('mOverviewBtn').addEventListener('click', () => this.toggleOverview());
+                document.getElementById('mRotateBtn').addEventListener('click', () => this.toggleRotatedMode(true));
+                document.getElementById('rPrevBtn').addEventListener('click', () => this.prev());
+                document.getElementById('rNextBtn').addEventListener('click', () => this.next());
+                document.getElementById('rExitBtn').addEventListener('click', () => this.toggleRotatedMode(false));
+
+                // Tapping the mini 16:9 stage on portrait phone toggles rotated widescreen preview if not tapping a link/image
+                this.stage.addEventListener('click', (e) => {
+                    if (!this.isMobilePortrait() || this.isRotated) return;
+                    if (e.target.closest('a, button, img.zoomable, .agenda-card, .agenda-mini')) return;
+                    this.toggleRotatedMode(true);
+                });
             }
 
             setupKeyboardNav() {
@@ -1873,14 +2253,24 @@
             setupTouchNav() {
                 let startX = 0;
                 let startY = 0;
+                let startedInScrollable = false;
                 document.addEventListener('touchstart', (e) => {
                     startX = e.touches[0].clientX;
                     startY = e.touches[0].clientY;
+                    startedInScrollable = Boolean(e.target.closest('.mobile-companion, .overview-modal'));
                 }, { passive: true });
                 document.addEventListener('touchend', (e) => {
                     const dx = e.changedTouches[0].clientX - startX;
                     const dy = e.changedTouches[0].clientY - startY;
-                    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+                    if (this.isRotated) {
+                        if (Math.abs(dy) > 56 && Math.abs(dy) > Math.abs(dx)) {
+                            if (dy < 0) this.next();
+                            else this.prev();
+                        }
+                        return;
+                    }
+                    if (startedInScrollable && Math.abs(dy) > Math.abs(dx)) return;
+                    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.2) {
                         if (dx < 0) this.next();
                         else this.prev();
                     }
@@ -1957,8 +2347,84 @@
                 });
                 const pct = ((this.currentSlide + 1) / this.slides.length) * 100;
                 this.progressFill.style.width = `${pct}%`;
-                this.slideCounter.textContent = `${this.currentSlide + 1} / ${this.slides.length}`;
+                const counterStr = `${this.currentSlide + 1} / ${this.slides.length}`;
+                this.slideCounter.textContent = counterStr;
                 this.notesText.textContent = this.slides[this.currentSlide].dataset.note || '本頁無備忘稿。';
+                this.updateMobileCompanion(this.slides[this.currentSlide], counterStr);
+            }
+
+            updateMobileCompanion(slide, counterStr) {
+                if (!this.mobileCompanion) return;
+                document.getElementById('mobileTopSlideTag').textContent = counterStr;
+                document.getElementById('mPageBadge').textContent = counterStr;
+                document.getElementById('mPrevBtn').disabled = this.currentSlide === 0;
+                document.getElementById('mNextBtn').disabled = this.currentSlide === this.slides.length - 1;
+
+                const kickerEl = slide.querySelector('.kicker-pill');
+                const titleEl = slide.querySelector('h2.slide-title, h1.hero-title');
+                const leadEl = slide.querySelector('.slide-lead, .cover-subtitle');
+
+                document.getElementById('mcKicker').textContent = kickerEl ? kickerEl.textContent.trim() : `SLIDE ${this.currentSlide + 1}`;
+                document.getElementById('mcTitle').textContent = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : (slide.dataset.title || '');
+                document.getElementById('mcLead').textContent = leadEl ? leadEl.textContent.replace(/\s+/g, ' ').trim() : '';
+
+                // Extract concise readable bullets from slide lists, cards, or agenda items
+                const bulletsEl = document.getElementById('mcBullets');
+                const bulletsCard = document.getElementById('mcBulletsCard');
+                bulletsEl.innerHTML = '';
+                const items = [];
+                slide.querySelectorAll('.clean-list li').forEach((li) => items.push(li.textContent.replace(/\s+/g, ' ').trim()));
+                if (items.length === 0) {
+                    slide.querySelectorAll('.agenda-card').forEach((c) => {
+                        const n = c.querySelector('.agenda-name')?.textContent.trim() || '';
+                        const d = c.querySelector('.agenda-desc')?.textContent.trim() || '';
+                        if (n) items.push(`${n}：${d}`);
+                    });
+                }
+                if (items.length === 0) {
+                    slide.querySelectorAll('.card .card-title').forEach((t) => {
+                        const card = t.closest('.card');
+                        const txt = card?.querySelector('.card-text')?.textContent.replace(/\s+/g, ' ').trim() || '';
+                        items.push(txt ? `${t.textContent.trim()} — ${txt}` : t.textContent.trim());
+                    });
+                }
+                if (items.length > 0) {
+                    bulletsCard.style.display = 'block';
+                    items.slice(0, 8).forEach((text) => {
+                        const li = document.createElement('li');
+                        li.textContent = text;
+                        bulletsEl.appendChild(li);
+                    });
+                } else {
+                    bulletsCard.style.display = 'none';
+                }
+
+                // Extract zoomable images & CTA links for one-tap mobile interaction
+                const actionsEl = document.getElementById('mcActions');
+                actionsEl.innerHTML = '';
+                slide.querySelectorAll('img.zoomable').forEach((img, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'mc-action-chip';
+                    btn.type = 'button';
+                    btn.textContent = `🔍 放大：${img.alt || `圖片 ${idx + 1}`}`;
+                    btn.addEventListener('click', () => {
+                        document.getElementById('lightboxImg').src = img.src;
+                        document.getElementById('lightbox').classList.add('open');
+                    });
+                    actionsEl.appendChild(btn);
+                });
+                slide.querySelectorAll('a.cta-btn').forEach((link) => {
+                    const a = document.createElement('a');
+                    a.className = 'mc-action-chip primary';
+                    a.href = link.href;
+                    a.target = '_blank';
+                    a.rel = 'noopener';
+                    a.textContent = link.textContent.trim();
+                    actionsEl.appendChild(a);
+                });
+
+                document.getElementById('mcNote').textContent = slide.dataset.note || '本頁無額外講者備忘。';
+                this.mobileCompanion.scrollTop = 0;
             }
         }
 
