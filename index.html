@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>創新資訊服務期末報告 — 陳皇秀 | 匹克球 N-GO × 資安實戰 × GIGO</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c8f526' stroke='%230a1422' stroke-width='4'/%3E%3Ccircle cx='22' cy='22' r='3.5' fill='%230a1422'/%3E%3Ccircle cx='42' cy='22' r='3.5' fill='%230a1422'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%230a1422'/%3E%3Ccircle cx='22' cy='42' r='3.5' fill='%230a1422'/%3E%3Ccircle cx='42' cy='42' r='3.5' fill='%230a1422'/%3E%3C/svg%3E">
+
+    <!-- Fonts: Google Fonts (Space Grotesk + Noto Sans TC + JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (THEME)
+           Deep Court Navy + Volt Pickleball Lime + Teal + Security Coral
+           =========================================== */
+        :root {
+            --stage-bg: #050a11;
+            --slide-bg: #0a1422;
+            --surface: #112033;
+            --surface-elevated: #172a42;
+            --surface-code: #08101b;
+            --border-subtle: rgba(148, 194, 232, 0.16);
+            --border-strong: rgba(45, 212, 191, 0.42);
+
+            --text-primary: #f3f7fc;
+            --text-secondary: #a8bdd4;
+            --text-muted: #6f88a3;
+
+            --accent-teal: #2dd4bf;
+            --accent-volt: #c8f526;
+            --accent-coral: #ff6b57;
+            --accent-amber: #fbbf24;
+            --accent-sky: #38bdf8;
+
+            --font-display: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+            --font-body: 'Noto Sans TC', 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.55s;
+        }
+
+        /* ===========================================
+           BASE STYLES
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===========================================
+           FIXED 16:9 STAGE: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           Slides are authored at 1920×1080 and scaled as a whole.
+           =========================================== */
+
+        /* 1. Lock the browser viewport */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 2. Full-window deck viewport */
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 3. Fixed 16:9 design canvas.
+           JavaScript sets transform: translate(...) scale(...). */
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+
+        /* 4. Slides stack inside the fixed stage.
+           Content must be laid out at 1920×1080, not reflowed per device. */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* 5. Keep media inside authored slide bounds */
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* 6. Presentation chrome stays outside the slide design system */
+        .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        /* 7. Print one fixed-size slide per page */
+        @media print {
+            html,
+            body {
+                width: 1920px;
+                height: auto;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-viewport {
+                position: static;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-stage {
+                position: static;
+                width: auto;
+                height: auto;
+                transform: none !important;
+                background: none;
+            }
+
+            .slide {
+                position: relative;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                width: 1920px;
+                height: 1080px;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .slide:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .deck-controls {
+                display: none !important;
+            }
+        }
+
+        /* 8. Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ===========================================
+           SLIDE BACKGROUND ATMOSPHERE & GRID
+           =========================================== */
+        .slide {
+            background:
+                radial-gradient(circle at 86% 14%, rgba(45, 212, 191, 0.13) 0%, transparent 42%),
+                radial-gradient(circle at 12% 88%, rgba(200, 245, 38, 0.08) 0%, transparent 40%),
+                linear-gradient(160deg, #09121e 0%, #0d1b2d 55%, #08101c 100%);
+            padding: 46px 76px 86px;
+            transition: opacity 0.35s ease;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(148, 194, 232, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 194, 232, 0.035) 1px, transparent 1px);
+            background-size: 64px 64px;
+            pointer-events: none;
+        }
+
+        .slide-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===========================================
+           REVEAL ANIMATIONS
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal:nth-child(1) { transition-delay: 0.04s; }
+        .reveal:nth-child(2) { transition-delay: 0.10s; }
+        .reveal:nth-child(3) { transition-delay: 0.16s; }
+        .reveal:nth-child(4) { transition-delay: 0.22s; }
+        .reveal:nth-child(5) { transition-delay: 0.28s; }
+
+        /* ===========================================
+           HEADER & TYPOGRAPHY SYSTEM (1920x1080)
+           =========================================== */
+        .slide-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .tag-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .kicker-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            background: rgba(45, 212, 191, 0.14);
+            color: var(--accent-teal);
+            border: 1px solid rgba(45, 212, 191, 0.35);
+        }
+
+        .kicker-pill.volt {
+            background: rgba(200, 245, 38, 0.14);
+            color: var(--accent-volt);
+            border-color: rgba(200, 245, 38, 0.4);
+        }
+
+        .kicker-pill.coral {
+            background: rgba(255, 107, 87, 0.15);
+            color: var(--accent-coral);
+            border-color: rgba(255, 107, 87, 0.42);
+        }
+
+        .slide-meta {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            color: var(--text-muted);
+        }
+
+        h1.hero-title {
+            font-family: var(--font-display);
+            font-size: 74px;
+            font-weight: 900;
+            line-height: 1.16;
+            letter-spacing: -0.02em;
+        }
+
+        h2.slide-title {
+            font-family: var(--font-display);
+            font-size: 46px;
+            font-weight: 900;
+            line-height: 1.16;
+            letter-spacing: -0.015em;
+            margin-bottom: 8px;
+        }
+
+        .slide-lead {
+            font-size: 22px;
+            line-height: 1.45;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .highlight-volt { color: var(--accent-volt); }
+        .highlight-teal { color: var(--accent-teal); }
+        .highlight-coral { color: var(--accent-coral); }
+        .highlight-amber { color: var(--accent-amber); }
+
+        /* ===========================================
+           CARDS & PANELS
+           =========================================== */
+        .card {
+            background: rgba(17, 32, 51, 0.86);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 28px 30px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+        }
+
+        .card.accent-teal { border-color: rgba(45, 212, 191, 0.4); }
+        .card.accent-volt { border-color: rgba(200, 245, 38, 0.4); }
+        .card.accent-coral { border-color: rgba(255, 107, 87, 0.45); }
+
+        .card-title {
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-text {
+            font-size: 21px;
+            line-height: 1.62;
+            color: var(--text-secondary);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .grid-2-wide-right {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 34px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .grid-2-wide-left {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 34px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* ===========================================
+           SLIDE 1: COVER LAYOUT
+           =========================================== */
+        .cover-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 56px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .cover-subtitle {
+            font-size: 29px;
+            line-height: 1.58;
+            color: var(--text-secondary);
+            margin: 26px 0 36px;
+            max-width: 980px;
+        }
+
+        .author-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 22px;
+            padding: 20px 30px;
+            border-radius: 18px;
+            background: rgba(23, 42, 66, 0.82);
+            border: 1px solid var(--border-strong);
+        }
+
+        .author-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-volt), var(--accent-teal));
+            color: #07131e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 28px;
+            font-family: var(--font-display);
+        }
+
+        .author-info-main {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .author-info-sub {
+            font-size: 20px;
+            color: var(--accent-teal);
+            font-family: var(--font-mono);
+            margin-top: 4px;
+        }
+
+        .cover-visual-card {
+            background: linear-gradient(165deg, rgba(23, 42, 66, 0.9), rgba(10, 20, 34, 0.96));
+            border: 1px solid rgba(200, 245, 38, 0.35);
+            border-radius: 28px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 22px;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+        }
+
+        .cover-logo-frame {
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(200, 245, 38, 0.55);
+            background: transparent;
+            box-shadow: 0 0 42px rgba(45, 212, 191, 0.25);
+        }
+
+        .cover-logo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .stat-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .stat-pill {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-subtle);
+            font-family: var(--font-mono);
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+
+        .cover-footer-strip {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .agenda-mini {
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            font-size: 18px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .agenda-mini:hover {
+            border-color: var(--accent-volt);
+            color: var(--accent-volt);
+        }
+
+        /* ===========================================
+           SLIDE 2: 7-ITEM AGENDA MATRIX
+           =========================================== */
+        .agenda-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 24px;
+            flex: 1;
+        }
+
+        .agenda-card {
+            background: rgba(17, 32, 51, 0.9);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease;
+        }
+
+        .agenda-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-volt);
+        }
+
+        .agenda-card.span-2 {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(20, 42, 64, 0.95), rgba(14, 29, 46, 0.95));
+            border-color: rgba(200, 245, 38, 0.35);
+        }
+
+        .agenda-num {
+            font-family: var(--font-mono);
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--accent-teal);
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+
+        .agenda-card.span-2 .agenda-num { color: var(--accent-volt); }
+
+        .agenda-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .agenda-desc {
+            font-size: 20px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .agenda-tag {
+            margin-top: 16px;
+            font-family: var(--font-mono);
+            font-size: 17px;
+            color: var(--accent-teal);
+        }
+
+        /* ===========================================
+           SLIDE 3: SURVEY BAR CHARTS & GIGO
+           =========================================== */
+        .bar-row {
+            margin-bottom: 18px;
+        }
+
+        .bar-label-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            padding-left: 14px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 700;
+            color: #06121d;
+        }
+
+        .quote-box {
+            padding: 18px 22px;
+            border-left: 4px solid var(--accent-volt);
+            background: rgba(200, 245, 38, 0.07);
+            border-radius: 0 14px 14px 0;
+            font-size: 20px;
+            line-height: 1.55;
+            color: var(--text-primary);
+            margin-top: 14px;
+        }
+
+        /* ===========================================
+           CODE BLOCKS & TABLES
+           =========================================== */
+        .code-card {
+            background: var(--surface-code);
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            border-radius: 18px;
+            padding: 20px 24px;
+            font-family: var(--font-mono);
+            font-size: 17px;
+            line-height: 1.52;
+            color: #d6e7f8;
+            overflow: hidden;
+            white-space: pre-wrap;
+        }
+
+        .code-card .code-header {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(148, 194, 232, 0.16);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .kw { color: #7dd3fc; }
+        .fn { color: #c8f526; }
+        .str { color: #fca5a5; }
+        .cm { color: #64748b; }
+
+        .clean-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .clean-list li {
+            position: relative;
+            padding-left: 26px;
+            font-size: 21px;
+            line-height: 1.52;
+            color: var(--text-secondary);
+        }
+
+        .clean-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-volt);
+            font-weight: 700;
+        }
+
+        .clean-list li strong {
+            color: var(--text-primary);
+        }
+
+        .metric-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .metric-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 18px 20px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-family: var(--font-display);
+            font-size: 40px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .metric-lbl {
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           MEDIA & ZOOMABLE IMAGES
+           =========================================== */
+        .media-frame {
+            background: #07101b;
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .media-frame img {
+            border-radius: 12px;
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            cursor: zoom-in;
+        }
+
+        .zoom-badge {
+            position: absolute;
+            right: 22px;
+            bottom: 22px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(5, 10, 17, 0.85);
+            border: 1px solid var(--accent-teal);
+            color: var(--accent-teal);
+            font-family: var(--font-mono);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            border-radius: 14px;
+            background: var(--accent-volt);
+            color: #07131e;
+            font-weight: 900;
+            font-size: 20px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .cta-btn:hover { transform: translateY(-2px); }
+
+        .cta-btn.secondary {
+            background: rgba(45, 212, 191, 0.14);
+            color: var(--accent-teal);
+            border: 1px solid rgba(45, 212, 191, 0.45);
+        }
+
+        /* ===========================================
+           ARCHITECTURE FLOW DIAGRAM (SLIDE 4)
+           =========================================== */
+        .arch-flow {
+            display: grid;
+            grid-template-columns: 1fr 48px 1fr 48px 1fr;
+            align-items: stretch;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .arch-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: var(--accent-volt);
+            font-weight: 900;
+        }
+
+        .module-pill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .module-pill {
+            padding: 7px 13px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        /* ===========================================
+           PRESENTATION CHROME (OUTSIDE 1920x1080 STAGE)
+           =========================================== */
+        .deck-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(8, 16, 28, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 194, 232, 0.22);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            font-family: var(--font-mono);
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-primary);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .ctrl-btn:hover {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        .progress-track {
+            width: 140px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 9%;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-volt));
+            transition: width 0.3s ease;
+        }
+
+        .slide-counter {
+            font-size: 13px;
+            min-width: 58px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           INLINE EDITING UI (REQUIRED JS HOVER PATTERN)
+           =========================================== */
+        .edit-hotzone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 80px;
+            height: 80px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+
+        .edit-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 10001;
+            display: flex;
+            gap: 8px;
+        }
+
+        .edit-toggle.show,
+        .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .edit-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(8, 16, 28, 0.92);
+            color: var(--text-primary);
+            border: 1px solid rgba(200, 245, 38, 0.45);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .edit-btn.active {
+            background: var(--accent-volt);
+            color: #07131e;
+            font-weight: 700;
+        }
+
+        [contenteditable="true"] {
+            outline: 2px dashed rgba(200, 245, 38, 0.7);
+            outline-offset: 4px;
+            border-radius: 6px;
+        }
+
+        /* ===========================================
+           LIGHTBOX & SPEAKER NOTES MODAL (OUTSIDE STAGE)
+           =========================================== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 7, 13, 0.92);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            padding: 36px;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 94vw;
+            max-height: 90vh;
+            border-radius: 14px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 22px;
+            right: 28px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .notes-drawer {
+            position: fixed;
+            right: 24px;
+            bottom: 84px;
+            width: 440px;
+            max-width: calc(100vw - 48px);
+            background: rgba(10, 20, 34, 0.95);
+            border: 1px solid rgba(45, 212, 191, 0.45);
+            border-radius: 16px;
+            padding: 18px 20px;
+            z-index: 9000;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+
+        .notes-drawer.open { display: block; }
+
+        .notes-drawer h4 {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent-teal);
+            margin-bottom: 8px;
+        }
+
+        .notes-drawer p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        /* ===========================================
+           OVERVIEW GRID OVERLAY (G KEY)
+           =========================================== */
+        .overview-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 10, 17, 0.94);
+            z-index: 9400;
+            padding: 40px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .overview-modal.open { display: block; }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1360px;
+            margin: 24px auto 0;
+        }
+
+        .overview-item {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 18px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .overview-item:hover,
+        .overview-item.current {
+            border-color: var(--accent-volt);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Inline Edit Controls (Hotzone + 400ms JS Grace Period) -->
+    <div class="edit-hotzone" title="編輯模式 (E)"></div>
+    <div class="edit-toggle" id="editToggle">
+        <button class="edit-btn" id="editModeBtn">✏️ 編輯文字 (E)</button>
+        <button class="edit-btn" id="exportHtmlBtn">💾 匯出 HTML</button>
+    </div>
+
+    <!-- Fixed 16:9 Presentation Stage -->
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- ===================================================
+                 SLIDE 1: COVER
+                 =================================================== -->
+            <section class="slide active visible" data-title="01 封面" data-note="開場自我介紹：創經四陳皇秀，本次期末報告直接用 HTML 寫在 GitHub Pages 上，主軸結合我們的《匹克球 N-GO》、資安防禦實務與 Garbage In, Garbage Out 核心觀念。">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill volt">NCHU · 創新資訊服務期末報告</span>
+                            <span class="kicker-pill">2026 / 12/11 ~ 12/18</span>
+                        </div>
+                        <div class="slide-meta">HTML LIVE DECK · GITHUB PAGES</div>
+                    </div>
+
+                    <div class="cover-grid">
+                        <div class="reveal">
+                            <h1 class="hero-title">
+                                從 <span class="highlight-coral">Garbage In,<br>Garbage Out</span> 到實戰部署
+                            </h1>
+                            <p class="cover-subtitle">
+                                《<span class="highlight-volt">匹克球 N-GO</span>》問卷清洗、3D AI 遊戲開發、<br>
+                                前後端資安防護、NotebookLM 整合與 GitHub 全紀錄
+                            </p>
+                            <div class="author-box">
+                                <div class="author-avatar">陳</div>
+                                <div>
+                                    <div class="author-info-main">創新產業經營學程（創經四）陳皇秀</div>
+                                    <div class="author-info-sub">學號 3112049045 · GitHub @KalmanGoose</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cover-visual-card reveal">
+                            <div class="cover-logo-frame">
+                                <img src="assets/pickleball_emblem.png" alt="NCHU Pickleball Lab Emblem">
+                            </div>
+                            <div style="font-size: 26px; font-weight: 700;">國立中興大學 匹克球學習社群 × 數位系統</div>
+                            <div class="stat-pill-row">
+                                <span class="stat-pill">Three.js 3D</span>
+                                <span class="stat-pill">99/99 測試全過</span>
+                                <span class="stat-pill">HMAC-SHA256</span>
+                                <span class="stat-pill">AI 幻覺查證</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cover-footer-strip reveal">
+                        <span class="agenda-mini" onclick="deck.goTo(2)">1. 問卷調查</span>
+                        <span class="agenda-mini" onclick="deck.goTo(3)">2. 程式設計 × 資安與 GIGO</span>
+                        <span class="agenda-mini" onclick="deck.goTo(5)">3. AI 寫遊戲：匹克球 N-GO</span>
+                        <span class="agenda-mini" onclick="deck.goTo(6)">4. Gemini Notebook 各項功能</span>
+                        <span class="agenda-mini" onclick="deck.goTo(7)">5. Gemini Notebook 簡報</span>
+                        <span class="agenda-mini" onclick="deck.goTo(8)">6. GitHub 網站</span>
+                        <span class="agenda-mini" onclick="deck.goTo(9)">7. 心得報告</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 2: 7-ITEM AGENDA OVERVIEW
+                 =================================================== -->
+            <section class="slide" data-title="02 期末作業七大架構" data-note="先對照老師規定的 7 項期末作業清單，每一項都有實際產出，且本簡報本身就是用第 6 項 GitHub Pages 呈現第 7 項報告。">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill">作業總覽</span>
+                            <span class="kicker-pill volt">對照課堂 7 項期末規範</span>
+                        </div>
+                        <div class="slide-meta">點擊任一卡片可跳轉對應頁面</div>
+                    </div>
+
+                    <h2 class="slide-title reveal">期末作業七大任務與實戰對應</h2>
+                    <p class="slide-lead reveal">跳脫靜態投影片，將整學期的問卷、程式設計、資安意識、AI 遊戲與 NotebookLM 串聯於 GitHub 網頁簡報。</p>
+
+                    <div class="agenda-grid reveal">
+                        <div class="agenda-card" onclick="deck.goTo(2)">
+                            <div>
+                                <div class="agenda-num">01</div>
+                                <div class="agenda-name">問卷調查 ✔</div>
+                                <div class="agenda-desc">Google 表單《匹克球新手體感與材質滿意度》實測數據＋髒資料清洗實證。</div>
+                            </div>
+                            <div class="agenda-tag">Slide 03 →</div>
+                        </div>
+
+                        <div class="agenda-card span-2" onclick="deck.goTo(3)">
+                            <div>
+                                <div class="agenda-num">02 × 核心分享</div>
+                                <div class="agenda-name">程式設計 ＋ 資安概念 × Garbage In, Garbage Out</div>
+                                <div class="agenda-desc">13 模組 3D 網頁架構、XSS 轉義、SRI 雜湊、Cloudflare Worker HMAC 簽章、OWASP 防公式注入，以及 AI 文獻查證抓假引用。</div>
+                            </div>
+                            <div class="agenda-tag">Slide 04 – 05 →</div>
+                        </div>
+
+                        <div class="agenda-card" onclick="deck.goTo(5)">
+                            <div>
+                                <div class="agenda-num">03</div>
+                                <div class="agenda-name">AI 寫遊戲 ✔</div>
+                                <div class="agenda-desc">《匹克球 N-GO》3D 體感網頁遊戲、果蠅神經 AI 與 Canva A0 學術海報成果。</div>
+                            </div>
+                            <div class="agenda-tag">Slide 06 →</div>
+                        </div>
+
+                        <div class="agenda-card" onclick="deck.goTo(6)">
+                            <div>
+                                <div class="agenda-num">04</div>
+                                <div class="agenda-name">Gemini Notebook 功能</div>
+                                <div class="agenda-desc">匯入經勘誤之真實文獻庫，實際產出心智圖、報告／學習指南等多元功能。</div>
+                            </div>
+                            <div class="agenda-tag">Slide 07 →</div>
+                        </div>
+
+                        <div class="agenda-card" onclick="deck.goTo(7)">
+                            <div>
+                                <div class="agenda-num">05</div>
+                                <div class="agenda-name">Gemini Notebook 簡報</div>
+                                <div class="agenda-desc">展示 NotebookLM 生成簡報成果，並比較 AI 自動排版與人工深度工程簡報差異。</div>
+                            </div>
+                            <div class="agenda-tag">Slide 08 →</div>
+                        </div>
+
+                        <div class="agenda-card" onclick="deck.goTo(8)">
+                            <div>
+                                <div class="agenda-num">06</div>
+                                <div class="agenda-name">GitHub 網站 ✔</div>
+                                <div class="agenda-desc">公開 GitHub Pages 站點展示（遊戲本體、3D 角色展廳、新生 FAQ 與本簡報）。</div>
+                            </div>
+                            <div class="agenda-tag">Slide 09 →</div>
+                        </div>
+
+                        <div class="agenda-card" onclick="deck.goTo(9)">
+                            <div>
+                                <div class="agenda-num">07</div>
+                                <div class="agenda-name">簡報與心得報告</div>
+                                <div class="agenda-desc">12/11～12/18 上台報告：創經跨領域開發、資安防呆與 GIGO 深刻反思。</div>
+                            </div>
+                            <div class="agenda-tag">Slide 10 – 11 →</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 3: ITEM 1 - SURVEY & GIGO DATA CLEANING
+                 =================================================== -->
+            <section class="slide" data-title="03 問卷調查與資料清洗" data-note="第 1 項問卷調查採用我們匹克球社群真實收到的兩份 Google 表單。左邊看材質評分差異，右邊特別點出第二份表單收到的重複提交與格式亂填，這就是 Garbage In, Garbage Out 的第一課。">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill volt">作業 01 · 問卷調查</span>
+                            <span class="kicker-pill coral">GIGO 資料清洗實例</span>
+                        </div>
+                        <div class="slide-meta">Google 表單實測統計（2026/05 – 07）</div>
+                    </div>
+
+                    <h2 class="slide-title reveal">匹克球新手體感調查：真實數據與髒資料警訊</h2>
+                    <p class="slide-lead reveal">彙整 Google Drive 兩份實測表單，比較木拍、玻璃纖維與碳纖維球拍手感，同時示範未清洗資料如何誤導結論。</p>
+
+                    <div class="grid-2 reveal">
+                        <!-- Left: Survey 1 & 2 Bar Charts -->
+                        <div class="card accent-teal" style="display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="card-title">📊 球拍材質體感總評比（滿分 5 分）</div>
+                                <p class="card-text" style="margin-bottom:20px;">
+                                    跨兩份表單（滿意度調查 n=9、六維體感表單 n=11 有效評分）顯示，新手對複合材質滿意度顯著高於木拍：
+                                </p>
+
+                                <div class="bar-row">
+                                    <div class="bar-label-row">
+                                        <span>玻璃纖維 Fiberglass（甜區容錯 4.20 / 輕巧省力）</span>
+                                        <span class="highlight-volt">3.90 / 5.0</span>
+                                    </div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:78%; background: var(--accent-volt);">78%（推薦 4.83/5）</div>
+                                    </div>
+                                </div>
+
+                                <div class="bar-row">
+                                    <div class="bar-label-row">
+                                        <span>碳纖維 Carbon Fiber（控球與推薦票數最高）</span>
+                                        <span class="highlight-teal">3.78 / 5.0</span>
+                                    </div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:75.6%; background: var(--accent-teal);">75.6%（推薦第一名：5 票）</div>
+                                    </div>
+                                </div>
+
+                                <div class="bar-row">
+                                    <div class="bar-label-row">
+                                        <span>傳統木拍 Wood（甜區小、震動感明顯）</span>
+                                        <span class="highlight-coral">3.59 / 2.38</span>
+                                    </div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:58%; background: var(--accent-coral);">新手滿意度僅 2.38（推薦 1.50/5）</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quote-box">
+                                💬 <strong>學員真實回饋：</strong>「球很輕比網球好控制，比較不會那麼累！」／「若沒有打在甜蜜點，球很容易飛到其他地方。」
+                            </div>
+                        </div>
+
+                        <!-- Right: GIGO Audit in Survey Data -->
+                        <div class="card accent-coral" style="display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="card-title">🚨 問卷現場抓到的「Garbage In, Garbage Out」</div>
+                                <p class="card-text" style="margin-bottom:18px;">
+                                    第二份表單（原始 12 筆回覆）若不經人工檢查直接丟進分析或 AI 摘要，結果會立刻失真：
+                                </p>
+                                <ul class="clean-list">
+                                    <li><strong>重複提交污染樣本：</strong>同一人於 02:23 與 02:24 相隔 35 秒連送兩次完全相同答卷；另有匿名測試者 6 分鐘內連送兩筆一模一樣的分數。</li>
+                                    <li><strong>開放題型格式混亂：</strong>「系級」欄位同時出現 <code>1.0</code>（純數字）、<code>商</code>（簡稱）與空白 <code>None</code>，無法直接分群。</li>
+                                    <li><strong>跳題邏輯缺漏：</strong>勾選「以上皆有」但後續材質子題未填滿，產生大量空值。</li>
+                                </ul>
+                            </div>
+
+                            <div class="metric-strip">
+                                <div class="metric-box">
+                                    <div class="metric-val highlight-teal">21 筆</div>
+                                    <div class="metric-lbl">兩份表單總樣本</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-val highlight-coral">2 筆</div>
+                                    <div class="metric-lbl">抓出重複灌水資料</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-val highlight-volt">100%</div>
+                                    <div class="metric-lbl">清洗後才納入決策</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 4: ITEM 2A - SOFTWARE ENGINEERING ARCHITECTURE
+                 =================================================== -->
+            <section class="slide" data-title="04 程式設計架構" data-note="第 2 項程式設計展示《匹克球 N-GO》的實際軟體工程架構：零框架純前端模組化、Cloudflare Worker 安全代理與 Google Apps Script 資料庫，並有 99 項自動化測試把關。">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill volt">作業 02 · 程式設計</span>
+                            <span class="kicker-pill">模組化全端架構</span>
+                        </div>
+                        <div class="slide-meta">v14.html → build-single.js → index.html</div>
+                    </div>
+
+                    <h2 class="slide-title reveal">《匹克球 N-GO》三層系統架構與自動化測試</h2>
+                    <p class="slide-lead reveal">為讓同學免安裝 App 直接掃碼遊玩，我們採用靜態網頁搭配 Serverless 代理，將 13 個 JS 模組打包為單檔發布。</p>
+
+                    <div class="arch-flow reveal">
+                        <div class="card accent-volt" style="display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="card-title">🖥️ 前端展示與互動層</div>
+                                <p class="card-text">純 HTML5 / CSS / Three.js r128 WebGL，免 npm 編譯即可於手機瀏覽器 60 FPS 運行。</p>
+                                <div class="module-pill-grid">
+                                    <span class="module-pill">v14.html</span>
+                                    <span class="module-pill">game.js</span>
+                                    <span class="module-pill">hub_sandbox.js</span>
+                                    <span class="module-pill">ui.js</span>
+                                    <span class="module-pill">audio.js</span>
+                                    <span class="module-pill">profile_card.js</span>
+                                    <span class="module-pill">social.js</span>
+                                </div>
+                            </div>
+                            <div class="quote-box" style="font-size:18px;">
+                                打包腳本 <code>build-single.js</code> 自動合併 JS/CSS 為單一 <code>index.html</code>，支援 PWA 離線快取。
+                            </div>
+                        </div>
+
+                        <div class="arch-arrow">➔</div>
+
+                        <div class="card accent-teal" style="display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="card-title">🧠 物理、規則與 AI 核心</div>
+                                <p class="card-text">嚴謹數值模擬與瀏覽器端即時電腦視覺推論，影像不離機。</p>
+                                <div class="module-pill-grid">
+                                    <span class="module-pill">physics.js (Swept CCD)</span>
+                                    <span class="module-pill">referee.js (USA 單打)</span>
+                                    <span class="module-pill">motion.js (MediaPipe)</span>
+                                    <span class="module-pill">fly_connectome.js</span>
+                                    <span class="module-pill">pickle_neural_policy.js</span>
+                                    <span class="module-pill">config.js (XSS 防護)</span>
+                                </div>
+                            </div>
+                            <div class="metric-box" style="background: rgba(45,212,191,0.1); border-color: rgba(45,212,191,0.35);">
+                                <div class="metric-val highlight-teal">99 / 99 PASS</div>
+                                <div class="metric-lbl">11 大模組單元與整合測試全數通過（<code>self-test.js</code>）</div>
+                            </div>
+                        </div>
+
+                        <div class="arch-arrow">➔</div>
+
+                        <div class="card accent-coral" style="display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="card-title">🛡️ 資安代理與雲端資料庫</div>
+                                <p class="card-text">拒絕前端直連資料庫！中間加入 Cloudflare Worker 隔離密鑰與流量防護。</p>
+                                <div class="module-pill-grid">
+                                    <span class="module-pill">cloudflare-worker.js</span>
+                                    <span class="module-pill">HMAC-SHA256</span>
+                                    <span class="module-pill">Code.gs (GAS)</span>
+                                    <span class="module-pill">Google Sheets DB</span>
+                                </div>
+                            </div>
+                            <div class="quote-box" style="border-color: var(--accent-coral); background: rgba(255,107,87,0.08); font-size:18px;">
+                                瀏覽器完全看不到真實 <code>GAS_URL</code> 與 <code>SIGN_SECRET</code>，徹底切斷直連刷榜風險。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 5: SECURITY & GARBAGE IN, GARBAGE OUT
+                 =================================================== -->
+            <section class="slide" data-title="05 資安概念與 GIGO" data-note="這一頁是我想特別強調的資安概念與 Garbage In, Garbage Out：我們在專題裡真的寫了 XSS 轉義、SRI CDN 雜湊檢查、HMAC 簽章、OWASP 試算表公式防注入；同時在 AI 協作與文獻整理時，實測抓出 2 篇 AI 捏造的假論文！">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill coral">資安概念深度分享</span>
+                            <span class="kicker-pill volt">Garbage In, Garbage Out</span>
+                        </div>
+                        <div class="slide-meta">從前端程式碼到 AI 幻覺防線</div>
+                    </div>
+
+                    <h2 class="slide-title reveal">不信任任何輸入：五層資安防禦 × GIGO 實證</h2>
+                    <p class="slide-lead reveal">無論是使用者送出的字串、第三方 CDN 腳本，還是餵給 AI 的文獻與測試資料，只要源頭錯了（Garbage In），輸出就必定出事（Garbage Out）。</p>
+
+                    <div class="grid-2-wide-left reveal">
+                        <!-- Left: 5-Layer Security + Code -->
+                        <div style="display:flex; flex-direction:column; gap:14px;">
+                            <div class="card accent-teal" style="padding:18px 24px;">
+                                <div class="card-title" style="font-size:24px; margin-bottom:10px;">🔐 專案實作的 5 道資安防線</div>
+                                <ul class="clean-list" style="gap:7px;">
+                                    <li style="font-size:18.5px; line-height:1.42;"><strong>1. 防 XSS 跨站腳本：</strong><code>config.js</code> 全域 <code>escapeHtml()</code> 轉義特殊字元與反引號，避免玩家名稱被當 HTML 執行。</li>
+                                    <li style="font-size:18.5px; line-height:1.42;"><strong>2. 防 CDN 供應鏈竄改 (SRI)：</strong><code>v14.html</code> 載入 Three.js 時強制帶入 <code>integrity="sha512-..."</code> 驗證雜湊。</li>
+                                    <li style="font-size:18.5px; line-height:1.42;"><strong>3. 零明文金鑰與頻率限制：</strong>Cloudflare Worker 隱藏端點、以 <code>HMAC-SHA256</code> 簽章驗證，限流並鎖 40 KB 上限。</li>
+                                    <li style="font-size:18.5px; line-height:1.42;"><strong>4. OWASP 試算表公式注入防禦：</strong><code>Code.gs</code> 攔截 <code>= + - @</code> 開頭字元並鎖定純文字，防 <code>=IMPORTXML</code> 攻擊。</li>
+                                    <li style="font-size:18.5px; line-height:1.42;"><strong>5. 個資最小化與本機運算：</strong>僅取學號前 7 碼（去個人末碼）、Token 存 SHA-256；鏡頭骨架 100% 本機推論。</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-card" style="padding:14px 20px; font-size:15.5px; line-height:1.42;">
+                                <div class="code-header" style="margin-bottom:6px; padding-bottom:6px; font-size:15px;">
+                                    <span>實戰原始碼節錄：js/config.js &amp; backend/Code.gs</span>
+                                    <span>XSS + Formula Injection 防護</span>
+                                </div>
+<span class="kw">function</span> <span class="fn">escapeHtml</span>(s) {
+  <span class="kw">return</span> String(s ?? <span class="str">''</span>).replace(<span class="str">/&amp;/g</span>,<span class="str">'&amp;amp;'</span>).replace(<span class="str">/&lt;/g</span>,<span class="str">'&amp;lt;'</span>).replace(<span class="str">/`/g</span>,<span class="str">'&amp;#96;'</span>);
+}
+<span class="kw">function</span> <span class="fn">sanitize</span>(val, maxLen) {
+  <span class="kw">var</span> s = String(val ?? <span class="str">''</span>).trim();
+  <span class="kw">if</span> (<span class="str">/^[=+\-@\t\r]/</span>.test(s)) s = <span class="str">"'"</span> + s; <span class="cm">// 防試算表公式注入</span>
+  <span class="kw">return</span> Array.from(s).slice(0, maxLen || 100).join(<span class="str">''</span>);
+}</div>
+                        </div>
+
+                        <!-- Right: GIGO 3 Pillars -->
+                        <div class="card accent-coral" style="padding:20px 26px; display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="card-title" style="font-size:25px; margin-bottom:8px;">⚠️ Garbage In, Garbage Out 三大戰場</div>
+                                <p class="card-text" style="font-size:19px; margin-bottom:12px;">
+                                    AI 協作最大的風險不是「模型不夠強」，而是我們把未經清洗或錯誤的資料餵進去：
+                                </p>
+
+                                <div style="display:flex; flex-direction:column; gap:12px;">
+                                    <div style="padding:13px 16px; border-radius:14px; background:rgba(255,107,87,0.1); border:1px solid rgba(255,107,87,0.35);">
+                                        <div style="font-size:19.5px; font-weight:700; color:var(--accent-coral); margin-bottom:4px;">① AI 文獻幻覺查證（15 篇抓出 2 篇假論文）</div>
+                                        <div style="font-size:17.5px; color:var(--text-secondary); line-height:1.45;">
+                                            逐篇上網核對專案引用的 15 篇文獻，抓出 <strong>2 篇 AI 捏造假論文</strong>與 4 篇期刊／年份誤植，全部勘誤後才匯入 NotebookLM！
+                                        </div>
+                                    </div>
+
+                                    <div style="padding:13px 16px; border-radius:14px; background:rgba(251,191,36,0.08); border:1px solid rgba(251,191,36,0.35);">
+                                        <div style="font-size:19.5px; font-weight:700; color:var(--accent-amber); margin-bottom:4px;">② 隱私政策對照程式碼稽核</div>
+                                        <div style="font-size:17.5px; color:var(--text-secondary); line-height:1.45;">
+                                            <code>PRIVACY_POLICY_AUDIT.md</code> 比對實作抓出草稿誤寫「去識別化」（實為假名化）與不存在的功能，避免不實告知觸法。
+                                        </div>
+                                    </div>
+
+                                    <div style="padding:13px 16px; border-radius:14px; background:rgba(45,212,191,0.08); border:1px solid rgba(45,212,191,0.35);">
+                                        <div style="font-size:19.5px; font-weight:700; color:var(--accent-teal); margin-bottom:4px;">③ 動作偵測盲測門檻調校</div>
+                                        <div style="font-size:17.5px; color:var(--text-secondary); line-height:1.45;">
+                                            對 3 支擊球影片（71.4s）人工標註盲測並調校門檻，誤報（FP）由 <strong>59 降至 38（-35.6%）</strong>，Recall 維持 <strong>80.0%</strong>。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quote-box" style="font-size:18px; padding:12px 18px; margin-top:10px;">
+                                <strong>結論：</strong>資安輸入過濾 ＋ 人工溯源查證 ＝ 擋住 Garbage In 的守門員。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 6: ITEM 3 - AI GAME (PICKLEBALL N-GO & A0 POSTER)
+                 =================================================== -->
+            <section class="slide" data-title="06 AI寫遊戲：匹克球 N-GO" data-note="第 3 項 AI 寫遊戲展示我們的《匹克球 N-GO》，左邊放的是我從 Canva 撈出來的 A0 學術研究發表海報（點擊可放大），右邊說明為什麼用 AI 寫遊戲來解決校園三大休閒阻礙，並結合中興湖地圖與實體社群。">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill volt">作業 03 · AI 寫遊戲</span>
+                            <span class="kicker-pill">A0 學術研究海報 × 線上實機</span>
+                        </div>
+                        <div class="slide-meta">https://kalmangoose.github.io/pickleball-ngo-v8/</div>
+                    </div>
+
+                    <h2 class="slide-title reveal">《匹克球 N-GO》：為解決校園運動阻礙而生的 3D 遊戲</h2>
+                    <p class="slide-lead reveal">中興大學無專用球場且規則門檻高，我們結合《消費者行為》涉入理論與科普 AI，打造免安裝手機網頁遊戲。</p>
+
+                    <div class="grid-2-wide-right reveal">
+                        <!-- Left: A0 Poster Preview (Click to Zoom) -->
+                        <div class="media-frame" style="height: 690px;">
+                            <img src="assets/a0_poster_v4_web.jpg" alt="匹克球 N-GO A0 學術研究海報" class="zoomable" style="height: 100%; width: auto;">
+                            <span class="zoom-badge">🔍 點擊海報可全螢幕放大</span>
+                        </div>
+
+                        <!-- Right: Core Features + 2.5D Map + Action Photo + Live Links -->
+                        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px; height: 690px;">
+                            <div class="card accent-teal" style="padding:20px 26px;">
+                                <div class="card-title" style="font-size:24px; margin-bottom:10px;">🎮 AI 協作打造的四大遊戲亮點</div>
+                                <ul class="clean-list" style="gap:8px;">
+                                    <li style="font-size:19px; line-height:1.45;"><strong>FlyWire 全腦連接組 AI (Nature 2024)：</strong>取自 139,255 顆果蠅神經元逃逸迴路，網前連打會觸發「突觸疲勞」並顯示即時示波器。</li>
+                                    <li style="font-size:19px; line-height:1.45;"><strong>穿孔球體物理 + Swept CCD：</strong>每秒 120 步模擬馬格努斯側旋與阻力，杜絕高速殺球穿透球拍。</li>
+                                    <li style="font-size:19px; line-height:1.45;"><strong>體感與觸控雙模式：</strong>手機滑動即揮拍，也可開前鏡頭用 MediaPipe + 1€ Filter 偵測下手發球。</li>
+                                    <li style="font-size:19px; line-height:1.45;"><strong>中興文化符號 + 2K 拍立得：</strong>Blender 21 骨骼「中興村長白鵝／冠軍黑天鵝」，完賽輸出 2K 紀念卡分享 IG。</li>
+                                </ul>
+                            </div>
+
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; height: 210px;">
+                                <div class="media-frame" style="padding:8px;">
+                                    <img src="assets/nchu_map_2.5d.jpg" alt="中興湖 2.5D 導覽地圖" class="zoomable" style="width:100%; height:100%; object-fit:cover;">
+                                </div>
+                                <div class="media-frame" style="padding:8px;">
+                                    <img src="assets/pickleball_action.jpg" alt="匹克球實體社群體驗" class="zoomable" style="width:100%; height:100%; object-fit:cover;">
+                                </div>
+                            </div>
+
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 22px; background:rgba(17,32,51,0.9); border:1px solid var(--border-subtle); border-radius:18px;">
+                                <div style="font-size:18px; color:var(--text-secondary);">
+                                    線上線下整合：<strong class="highlight-volt">LINE 32 好友</strong> · <strong class="highlight-teal">IG 98 粉絲 / 164 瀏覽</strong>
+                                </div>
+                                <div style="display:flex; gap:10px;">
+                                    <a class="cta-btn" style="padding:11px 18px; font-size:18px;" href="https://kalmangoose.github.io/pickleball-ngo-v8/" target="_blank" rel="noopener">▶ 立即試玩遊戲</a>
+                                    <a class="cta-btn secondary" style="padding:11px 18px; font-size:18px;" href="https://kalmangoose.github.io/pickleball-ngo-v8/tools/character-preview/" target="_blank" rel="noopener">3D 角色展廳</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 7: ITEM 4 - GEMINI NOTEBOOK (STUDIO FEATURES)
+                 =================================================== -->
+            <section class="slide" data-title="07 Gemini Notebook 各項功能" data-note="第 4 項展示 Gemini Notebook（NotebookLM）除了簡報之外的各項功能：我們在「匹克球學習社群工作室」（40 個來源）生成了心智圖（匹克球 心智圖、匹克球 學習網）、自訂報告（專案自主揭露書）與 13 分 50 秒語音摘要（匹克球精益逆襲）。">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill volt">作業 04 · Gemini Notebook 各項功能</span>
+                            <span class="kicker-pill">心智圖・自訂報告・語音摘要 (13:50)</span>
+                        </div>
+                        <div class="slide-meta">匹克球學習社群工作室（40 個來源）</div>
+                    </div>
+
+                    <h2 class="slide-title reveal">Gemini Notebook（NotebookLM）心智圖與多元功能實作</h2>
+                    <p class="slide-lead reveal">以 40 筆專案對話、技術規格與 MediaPipe 文件為來源，於 Studio 生成心智圖、13 分鐘雙人對談語音與專案揭露報告。</p>
+
+                    <div class="grid-2 reveal">
+                        <div class="media-frame" style="height: 690px; justify-content: flex-start;">
+                            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:4px 8px 10px;">
+                                <span style="font-size:21px; font-weight:700; color:var(--accent-volt);">🧠 工作室總覽：心智圖 × 語音摘要 × 報告</span>
+                                <span style="font-family:var(--font-mono); font-size:15px; color:var(--text-muted);">40 Sources</span>
+                            </div>
+                            <img src="assets/notebooklm_studio.png" alt="NotebookLM 工作室總覽（含匹克球心智圖、語音摘要與報告）" class="zoomable" style="height:605px; width:100%; object-fit:contain;">
+                            <span class="zoom-badge">🔍 點擊放大檢視 Studio</span>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:16px; height: 690px;">
+                            <div class="media-frame" style="height: 410px; justify-content: flex-start;">
+                                <div style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:4px 8px 8px;">
+                                    <span style="font-size:20px; font-weight:700; color:var(--accent-teal);">📑 自訂報告：NCHU Pickleball Lab 1.0 專案自主揭露書</span>
+                                </div>
+                                <img src="assets/notebooklm_report.png" alt="NotebookLM 自訂報告截圖" class="zoomable" style="height:338px; width:100%; object-fit:contain;">
+                                <span class="zoom-badge">🔍 點擊放大</span>
+                            </div>
+
+                            <div class="card accent-teal" style="flex:1; padding:16px 22px; display:flex; flex-direction:column; justify-content:space-between;">
+                                <div>
+                                    <div class="card-title" style="font-size:22px; margin-bottom:8px;">✨ 除了簡報之外的 4 項實際產出</div>
+                                    <ul class="clean-list" style="gap:6px;">
+                                        <li style="font-size:18px; line-height:1.4;"><strong>心智圖（2 份）：</strong><code>匹克球 心智圖</code>、<code>匹克球 學習網</code>，自動展開技術與行銷脈絡。</li>
+                                        <li style="font-size:18px; line-height:1.4;"><strong>語音摘要（13:50）：</strong><code>匹克球精益逆襲</code>，將 29 個來源轉為 Podcast 雙人對談。</li>
+                                        <li style="font-size:18px; line-height:1.4;"><strong>自訂報告（31 來源）：</strong>彙整願景、雙軌成果、5 步教學 SOP 與 O2O 贊助策略。</li>
+                                    </ul>
+                                </div>
+                                <div style="margin-top:6px;">
+                                    <a class="cta-btn secondary" style="padding:8px 16px; font-size:16px;" href="https://notebook.google.com/notebook/b06469f8-d225-49a0-a774-1f4f4cb1c5ea" target="_blank" rel="noopener">開啟 NotebookLM 筆記本 ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 8: ITEM 5 - GEMINI NOTEBOOK SLIDE DECK
+                 =================================================== -->
+            <section class="slide" data-title="08 Gemini Notebook 簡報" data-note="第 5 項展示 NotebookLM 自動生成的簡報「NCHU Pickleball Lab MVP」與「O2O Sponsorship」，並對比 AI 簡報與我們這次手動驗證資料後手寫的 HTML 簡報各自擅長的定位。">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill volt">作業 05 · Gemini Notebook 簡報</span>
+                            <span class="kicker-pill">NCHU Pickleball Lab MVP</span>
+                        </div>
+                        <div class="slide-meta">NotebookLM Slide Deck (29 Sources)</div>
+                    </div>
+
+                    <h2 class="slide-title reveal">Gemini Notebook 簡報生成成果與人機協作定位</h2>
+                    <p class="slide-lead reveal">NotebookLM 已從 29 個來源產出《NCHU Pickleball Lab MVP》與《O2O Sponsorship》兩份視覺化簡報，再由本次 HTML 簡報補足資安與最新實機成果。</p>
+
+                    <div class="grid-2-wide-left reveal">
+                        <div class="media-frame" style="height: 690px; justify-content: flex-start;">
+                            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:4px 8px 10px;">
+                                <span style="font-size:21px; font-weight:700; color:var(--accent-volt);">🎞️ NotebookLM 生成簡報：NCHU Pickleball Lab MVP</span>
+                                <span style="font-family:var(--font-mono); font-size:15px; color:var(--text-muted);">Slide Deck</span>
+                            </div>
+                            <img src="assets/notebooklm_slides.png" alt="NotebookLM 生成簡報 NCHU Pickleball Lab MVP" class="zoomable" style="height:605px; width:100%; object-fit:contain;">
+                            <span class="zoom-badge">🔍 點擊放大檢視簡報</span>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:22px;">
+                            <div class="card accent-teal">
+                                <div class="card-title">⚡ NotebookLM 簡報的強項</div>
+                                <ul class="clean-list">
+                                    <li><strong>視覺與敘事一次生成：</strong>自動套用賽博綠骨架追蹤視覺風格，涵蓋核心里程碑、專家盲點與球拍材質實測。</li>
+                                    <li><strong>忠於來源不偏題：</strong>內容嚴格來自筆記本 29 份紀錄（Grounded Generation），大幅降低編造風險。</li>
+                                </ul>
+                            </div>
+
+                            <div class="card accent-volt" style="flex:1;">
+                                <div class="card-title">🛠️ 為何我們最後改用 HTML 簡報上架 GitHub？</div>
+                                <ul class="clean-list">
+                                    <li><strong>整合最新實測與資安原碼：</strong>可精準放進 Google 表單統計、<code>escapeHtml</code> / <code>sanitize</code> 程式與盲測數據。</li>
+                                    <li><strong>可互動跳轉現場體驗：</strong>一鍵打開線上 3D 遊戲、放大 Canva A0 海報，完整發揮網頁媒介優勢。</li>
+                                    <li><strong>落實 GIGO 精神：</strong>AI 幫我們做 70% 的結構收斂，最後 30% 的真實性查核與工程整合由人把關。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 9: ITEM 6 - GITHUB WEBSITE DEPLOYMENT
+                 =================================================== -->
+            <section class="slide" data-title="09 GitHub 網站與部署" data-note="第 6 項 GitHub 網站：展示我們帳號 KalmanGoose 底下已上線的多個 GitHub Pages 專案，說明為什麼把期末報告也直接做成 HTML 推上 GitHub Pages，以及靜態託管的資安邊界。">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill volt">作業 06 · GitHub 網站</span>
+                            <span class="kicker-pill">@KalmanGoose</span>
+                        </div>
+                        <div class="slide-meta">GitHub Repositories &amp; GitHub Pages</div>
+                    </div>
+
+                    <h2 class="slide-title reveal">GitHub 網站生態系：從遊戲產品到互動式期末簡報</h2>
+                    <p class="slide-lead reveal">所有網頁作品皆託管於 GitHub Pages（預設強制 HTTPS 與 <code>.nojekyll</code> 純靜態發布），把期末報告本身也變成可公開存取的網站。</p>
+
+                    <div class="grid-3 reveal">
+                        <div class="card accent-volt" style="display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="kicker-pill volt" style="margin-bottom:18px;">主打遊戲產品</div>
+                                <div class="card-title">pickleball-ngo-v8</div>
+                                <p class="card-text">
+                                    《匹克球 N-GO》正式公開體驗站點，含中興湖 2.5D 地圖、3D 球場與 Blender 21 骨骼角色 360° 預覽展廳。
+                                </p>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+                                <div style="font-family:var(--font-mono); font-size:17px; color:var(--accent-volt); word-break:break-all;">
+                                    kalmangoose.github.io/pickleball-ngo-v8/
+                                </div>
+                                <a class="cta-btn" href="https://kalmangoose.github.io/pickleball-ngo-v8/" target="_blank" rel="noopener">開啟正式遊戲網站 ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="card accent-teal" style="display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="kicker-pill" style="margin-bottom:18px;">課堂歷程作品</div>
+                                <div class="card-title">NCHU115_N-GOstudent-demo</div>
+                                <p class="card-text">
+                                    中興大學「新鮮人－興生 FAQ」互動服務站點與期中簡報，累積多次把 AI 工具轉為可用網頁的實戰經驗。
+                                </p>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+                                <div style="font-family:var(--font-mono); font-size:17px; color:var(--accent-teal); word-break:break-all;">
+                                    kalmangoose.github.io/NCHU115_N-GOstudent-demo/
+                                </div>
+                                <a class="cta-btn secondary" href="https://kalmangoose.github.io/NCHU115_N-GOstudent-demo/" target="_blank" rel="noopener">檢視新生 FAQ 網站 ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="card accent-coral" style="display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="kicker-pill coral" style="margin-bottom:18px;">本次期末報告網站</div>
+                                <div class="card-title">nchu-iis-final-report</div>
+                                <p class="card-text">
+                                    單檔 1920×1080 響應縮放 HTML，直接部署為獨立 GitHub Pages 網站；支援電腦／手機瀏覽、即時編輯與 PDF 列印。
+                                </p>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
+                                <div style="font-family:var(--font-mono); font-size:17px; color:var(--accent-coral); word-break:break-all;">
+                                    kalmangoose.github.io/nchu-iis-final-report/
+                                </div>
+                                <div class="quote-box" style="margin-top:0; font-size:17px; padding:12px 16px; border-color:var(--accent-coral); background:rgba(255,107,87,0.08);">
+                                    <strong>資安原則：</strong>公開 Repo 絕不放 API Secret 或個資；後端敏感密鑰一律留存於 Cloudflare Worker 環境變數。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 10: ITEM 7 - REFLECTION REPORT
+                 =================================================== -->
+            <section class="slide" data-title="10 修課心得報告" data-note="第 7 項心得報告：從商管學生出發，分享四個最真實的體悟——AI 協作把創意變成產品、GIGO 提醒我們永遠要查證源頭、資安在學生專題就很重要，以及直接用 HTML 部署簡報的成就感。">
+                <div class="slide-inner">
+                    <div class="slide-topbar reveal">
+                        <div class="tag-group">
+                            <span class="kicker-pill volt">作業 07 · 心得報告</span>
+                            <span class="kicker-pill">創經四 3112049045 陳皇秀</span>
+                        </div>
+                        <div class="slide-meta">12/11 ~ 12/18 期末報告心得</div>
+                    </div>
+
+                    <h2 class="slide-title reveal">修課與開發心得：商管跨域者的四個重要收穫</h2>
+                    <p class="slide-lead reveal">這門《創新資訊服務》不只是交作業，而是真正把課堂學到的問卷、AI 工具與 GitHub 串成能讓同學玩的真實系統。</p>
+
+                    <div class="grid-2 reveal" style="gap:28px;">
+                        <div class="card accent-volt">
+                            <div class="card-title">01｜從不會寫程式到做出 99 項測試全過的系統</div>
+                            <p class="card-text">
+                                身為創經系學生，過去總覺得 3D 遊戲和後端資料庫離自己很遠。透過課程練習與 AI 協作，我發現只要能清楚定義問題（校園缺少匹克球場與規則門檻），就能設計出讓大家手機掃碼就能玩的服務。
+                            </p>
+                        </div>
+
+                        <div class="card accent-coral">
+                            <div class="card-title">02｜對「Garbage In, Garbage Out」的深刻體悟</div>
+                            <p class="card-text">
+                                問卷出現重複提交、AI 會捏造不存在的論文引用、隱私草稿會寫出不存在的功能。這學期最大的收穫就是：<strong class="highlight-coral">AI 放大的是你輸入的品質</strong>，學會驗證資料與勘誤，比盲目產出更關鍵。
+                            </p>
+                        </div>
+
+                        <div class="card accent-teal">
+                            <div class="card-title">03｜資安觀念必須從第一天就寫進系統裡</div>
+                            <p class="card-text">
+                                就算只是學生專題，只要放上公開網站就可能被惡意注入或刷榜。實作 <code>escapeHtml</code>、SRI、Cloudflare Worker 代理與學號前 7 碼最小化收集，讓我真正體會「安全與隱私設計」的重要性。
+                            </p>
+                        </div>
+
+                        <div class="card" style="border-color: rgba(56,189,248,0.45);">
+                            <div class="card-title">04｜用 GitHub HTML 簡報取代傳統投影片</div>
+                            <p class="card-text">
+                                原本借了同學的 Canva 模板，最後決定自己寫成 HTML 簡報推上 GitHub Pages——不僅能直接嵌入高畫質 A0 海報與互動測試，也更能展現這門課「動手做創新資訊服務」的精神。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 11: CLOSING / Q&A
+                 =================================================== -->
+            <section class="slide" data-title="11 結語與 Q&A" data-note="感謝老師與同學聆聽，歡迎現場掃碼或點擊連結試玩《匹克球 N-GO》，也歡迎指教！">
+                <div class="slide-inner" style="justify-content:center; align-items:center; text-align:center;">
+                    <div class="kicker-pill volt reveal" style="margin-bottom:28px;">THANK YOU FOR LISTENING · Q &amp; A</div>
+                    <h1 class="hero-title reveal" style="margin-bottom:22px;">
+                        好資料 × 好資安 ＝ <span class="highlight-volt">真正可靠的創新服務</span>
+                    </h1>
+                    <p class="cover-subtitle reveal" style="text-align:center; margin-top:0; margin-bottom:42px;">
+                        感謝老師與同學聆聽！歡迎現場體驗《匹克球 N-GO》與查看開源成果
+                    </p>
+
+                    <div class="reveal" style="display:flex; gap:20px; justify-content:center; margin-bottom:44px;">
+                        <a class="cta-btn" href="https://kalmangoose.github.io/pickleball-ngo-v8/" target="_blank" rel="noopener">🎮 體驗《匹克球 N-GO》</a>
+                        <a class="cta-btn secondary" href="https://kalmangoose.github.io/pickleball-ngo-v8/tools/character-preview/" target="_blank" rel="noopener">🪿 3D 中興鵝角色展廳</a>
+                        <a class="cta-btn secondary" href="https://github.com/KalmanGoose/pickleball-ngo-v8" target="_blank" rel="noopener">💻 GitHub Repository</a>
+                    </div>
+
+                    <div class="author-box reveal">
+                        <div class="author-avatar">陳</div>
+                        <div style="text-align:left;">
+                            <div class="author-info-main">創新產業經營學程（創經四）陳皇秀 · 3112049045</div>
+                            <div class="author-info-sub">國立中興大學｜創新資訊服務期末報告（2026/12/11 ~ 12/18）</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Presentation Navigation Chrome (Outside 1920x1080 Stage) -->
+    <nav class="deck-controls" aria-label="簡報控制列">
+        <button class="ctrl-btn" id="prevBtn" title="上一頁 (←)">← 上一頁</button>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="slide-counter" id="slideCounter">1 / 11</span>
+        <button class="ctrl-btn" id="nextBtn" title="下一頁 (→)">下一頁 →</button>
+        <button class="ctrl-btn" id="overviewBtn" title="總覽 (G)">總覽 (G)</button>
+        <button class="ctrl-btn" id="notesBtn" title="講者備忘 (N)">備忘 (N)</button>
+        <button class="ctrl-btn" id="fsBtn" title="全螢幕 (F)">全螢幕 (F)</button>
+    </nav>
+
+    <!-- Image Zoom Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightboxClose">關閉 (ESC)</button>
+        <img id="lightboxImg" src="" alt="放大檢視">
+    </div>
+
+    <!-- Speaker Notes Drawer -->
+    <aside class="notes-drawer" id="notesDrawer">
+        <h4>SPEAKER NOTES (按 N 鍵收合)</h4>
+        <p id="notesText"></p>
+    </aside>
+
+    <!-- Slide Overview Modal -->
+    <div class="overview-modal" id="overviewModal">
+        <div style="max-width:1360px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="font-size:28px;">📑 投影片總覽（點擊快速跳轉）</h2>
+            <button class="ctrl-btn" id="overviewClose">關閉 (ESC)</button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           1920x1080 fixed-stage uniform scaler + navigation + lightbox + notes
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = Array.from(document.querySelectorAll('.slide'));
+                this.currentSlide = 0;
+                this.stage = document.getElementById('deckStage');
+                this.progressFill = document.getElementById('progressFill');
+                this.slideCounter = document.getElementById('slideCounter');
+                this.notesDrawer = document.getElementById('notesDrawer');
+                this.notesText = document.getElementById('notesText');
+                this.overviewModal = document.getElementById('overviewModal');
+                this.overviewGrid = document.getElementById('overviewGrid');
+                this.wheelLocked = false;
+
+                this.setupStageScale();
+                this.setupControls();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.setupWheelNav();
+                this.setupLightbox();
+                this.buildOverview();
+                this.showSlide(0);
+            }
+
+            setupStageScale() {
+                const scale = () => {
+                    const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+                    const x = (window.innerWidth - 1920 * factor) / 2;
+                    const y = (window.innerHeight - 1080 * factor) / 2;
+                    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                };
+                scale();
+                window.addEventListener('resize', scale);
+            }
+
+            setupControls() {
+                document.getElementById('prevBtn').addEventListener('click', () => this.prev());
+                document.getElementById('nextBtn').addEventListener('click', () => this.next());
+                document.getElementById('notesBtn').addEventListener('click', () => this.notesDrawer.classList.toggle('open'));
+                document.getElementById('overviewBtn').addEventListener('click', () => this.toggleOverview());
+                document.getElementById('overviewClose').addEventListener('click', () => this.toggleOverview(false));
+                document.getElementById('fsBtn').addEventListener('click', () => this.toggleFullscreen());
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.target.getAttribute('contenteditable') === 'true') return;
+
+                    const lb = document.getElementById('lightbox');
+                    if (e.key === 'Escape') {
+                        if (lb.classList.contains('open')) lb.classList.remove('open');
+                        if (this.overviewModal.classList.contains('open')) this.toggleOverview(false);
+                        return;
+                    }
+                    if (lb.classList.contains('open')) return;
+
+                    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                        e.preventDefault();
+                        this.next();
+                    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                        e.preventDefault();
+                        this.prev();
+                    } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        this.goTo(0);
+                    } else if (e.key === 'End') {
+                        e.preventDefault();
+                        this.goTo(this.slides.length - 1);
+                    } else if (e.key === 'n' || e.key === 'N') {
+                        this.notesDrawer.classList.toggle('open');
+                    } else if (e.key === 'g' || e.key === 'G') {
+                        this.toggleOverview();
+                    } else if (e.key === 'f' || e.key === 'F') {
+                        this.toggleFullscreen();
+                    }
+                });
+            }
+
+            setupTouchNav() {
+                let startX = 0;
+                let startY = 0;
+                document.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                }, { passive: true });
+                document.addEventListener('touchend', (e) => {
+                    const dx = e.changedTouches[0].clientX - startX;
+                    const dy = e.changedTouches[0].clientY - startY;
+                    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+                        if (dx < 0) this.next();
+                        else this.prev();
+                    }
+                }, { passive: true });
+            }
+
+            setupWheelNav() {
+                document.addEventListener('wheel', (e) => {
+                    if (this.overviewModal.classList.contains('open')) return;
+                    if (this.wheelLocked || Math.abs(e.deltaY) < 28) return;
+                    this.wheelLocked = true;
+                    if (e.deltaY > 0) this.next();
+                    else this.prev();
+                    setTimeout(() => { this.wheelLocked = false; }, 450);
+                }, { passive: true });
+            }
+
+            setupLightbox() {
+                const lb = document.getElementById('lightbox');
+                const lbImg = document.getElementById('lightboxImg');
+                document.querySelectorAll('img.zoomable').forEach((img) => {
+                    img.addEventListener('click', () => {
+                        lbImg.src = img.src;
+                        lb.classList.add('open');
+                    });
+                });
+                lb.addEventListener('click', (e) => {
+                    if (e.target === lb || e.target.id === 'lightboxClose') {
+                        lb.classList.remove('open');
+                    }
+                });
+            }
+
+            buildOverview() {
+                this.overviewGrid.innerHTML = '';
+                this.slides.forEach((slide, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'overview-item';
+                    card.innerHTML = `<div style="font-family:var(--font-mono);color:var(--accent-teal);font-size:13px;margin-bottom:6px;">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+                                      <div style="font-size:18px;font-weight:700;">${slide.dataset.title || `第 ${i + 1} 頁`}</div>`;
+                    card.addEventListener('click', () => {
+                        this.goTo(i);
+                        this.toggleOverview(false);
+                    });
+                    this.overviewGrid.appendChild(card);
+                });
+            }
+
+            toggleOverview(forceState) {
+                const open = typeof forceState === 'boolean' ? forceState : !this.overviewModal.classList.contains('open');
+                this.overviewModal.classList.toggle('open', open);
+                Array.from(this.overviewGrid.children).forEach((el, idx) => {
+                    el.classList.toggle('current', idx === this.currentSlide);
+                });
+            }
+
+            toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                } else {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+
+            next() { this.goTo(this.currentSlide + 1); }
+            prev() { this.goTo(this.currentSlide - 1); }
+            goTo(index) { this.showSlide(index); }
+
+            showSlide(index) {
+                this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+                this.slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === this.currentSlide);
+                    slide.classList.toggle('visible', i === this.currentSlide);
+                });
+                const pct = ((this.currentSlide + 1) / this.slides.length) * 100;
+                this.progressFill.style.width = `${pct}%`;
+                this.slideCounter.textContent = `${this.currentSlide + 1} / ${this.slides.length}`;
+                this.notesText.textContent = this.slides[this.currentSlide].dataset.note || '本頁無備忘稿。';
+            }
+        }
+
+        /* ===========================================
+           INLINE EDIT CONTROLLER (JS HOVER WITH 400MS DELAY + LOCALSTORAGE)
+           =========================================== */
+        class InlineEditor {
+            constructor() {
+                this.isActive = false;
+                this.storageKey = 'nchu_iis_final_deck_edits_v1';
+                this.editableSelectors = 'h1, h2, p, .card-title, .agenda-name, .agenda-desc, .clean-list li, .quote-box';
+                this.loadSaved();
+            }
+
+            toggleEditMode() {
+                this.isActive = !this.isActive;
+                const btn = document.getElementById('editModeBtn');
+                const toggleWrap = document.getElementById('editToggle');
+                btn.classList.toggle('active', this.isActive);
+                toggleWrap.classList.toggle('active', this.isActive);
+                btn.textContent = this.isActive ? '✅ 完成編輯 (E)' : '✏️ 編輯文字 (E)';
+
+                document.querySelectorAll(this.editableSelectors).forEach((el, idx) => {
+                    el.dataset.editId = el.dataset.editId || `ed-${idx}`;
+                    el.setAttribute('contenteditable', this.isActive ? 'true' : 'false');
+                    if (this.isActive && !el.dataset.boundSave) {
+                        el.dataset.boundSave = '1';
+                        el.addEventListener('input', () => this.save());
+                    }
+                });
+            }
+
+            save() {
+                const data = {};
+                document.querySelectorAll('[data-edit-id]').forEach((el) => {
+                    data[el.dataset.editId] = el.innerHTML;
+                });
+                try { localStorage.setItem(this.storageKey, JSON.stringify(data)); } catch (_) {}
+            }
+
+            loadSaved() {
+                try {
+                    const raw = localStorage.getItem(this.storageKey);
+                    if (!raw) return;
+                    const data = JSON.parse(raw);
+                    document.querySelectorAll(this.editableSelectors).forEach((el, idx) => {
+                        const key = `ed-${idx}`;
+                        el.dataset.editId = key;
+                        if (data[key]) el.innerHTML = data[key];
+                    });
+                } catch (_) {}
+            }
+
+            exportHtml() {
+                const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'index.html';
+                a.click();
+            }
+        }
+
+        const deck = new SlidePresentation();
+        const editor = new InlineEditor();
+
+        // 1. Click handler on toggle + export
+        document.getElementById('editModeBtn').addEventListener('click', () => editor.toggleEditMode());
+        document.getElementById('exportHtmlBtn').addEventListener('click', () => editor.exportHtml());
+
+        // 2. Hotzone hover with 400ms grace period
+        const hotzone = document.querySelector('.edit-hotzone');
+        const editToggle = document.getElementById('editToggle');
+        let hideTimeout = null;
+
+        hotzone.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            editToggle.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!editor.isActive) editToggle.classList.remove('show');
+            }, 400);
+        });
+        editToggle.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+        });
+        editToggle.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!editor.isActive) editToggle.classList.remove('show');
+            }, 400);
+        });
+
+        // 3. Hotzone direct click
+        hotzone.addEventListener('click', () => editor.toggleEditMode());
+
+        // 4. Keyboard shortcut (E key, skip when editing text)
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') {
+                editor.toggleEditMode();
+            }
+        });
+    </script>
+</body>
+</html>
